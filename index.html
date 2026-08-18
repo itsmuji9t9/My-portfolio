@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Mujahid Ali - Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CDN CSS Links -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --default-font: "Roboto", system-ui, -apple-system, sans-serif;
+      --heading-font: "Raleway", sans-serif;
+      --nav-font: "Poppins", sans-serif;
+
+      --background-color: #ffffff;
+      --default-color: #272829;
+      --heading-color: #050d18;
+      --accent-color: #149ddd;
+      --surface-color: #ffffff;
+      --contrast-color: #ffffff;
+
+      --nav-color: #a8a9b4;
+      --nav-hover-color: #ffffff;
+      scroll-behavior: smooth;
+    }
+
+    .light-background {
+      --background-color: #f4fafd;
+      --surface-color: #ffffff;
+    }
+
+    .dark-background {
+      --background-color: #040b14;
+      --default-color: #ffffff;
+      --heading-color: #ffffff;
+      --surface-color: #151f2b;
+      --contrast-color: #ffffff;
+    }
+
+    body {
+      color: var(--default-color);
+      background-color: var(--background-color);
+      font-family: var(--default-font);
+    }
+
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      color: color-mix(in srgb, var(--accent-color), transparent 25%);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--heading-color);
+      font-family: var(--heading-font);
+    }
+
+    /* Header */
+    .header {
+      color: var(--default-color);
+      background-color: var(--background-color);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      padding: 0 15px;
+      width: 300px;
+      transition: all ease-in-out 0.3s;
+      overflow-y: auto;
+      z-index: 997;
+      border-right: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    }
+
+    .header .profile-img img {
+      margin: 15px auto;
+      display: block;
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border: 8px solid color-mix(in srgb, var(--default-color), transparent 85%);
+    }
+
+    .header .logo {
+      line-height: 1;
+      margin-bottom: 15px;
+    }
+
+    .header .logo h1 {
+      font-size: 24px;
+      margin: 0;
+      font-weight: 700;
+      color: var(--heading-color);
+    }
+
+    .header .social-links {
+      margin: 0 0 20px 0;
+    }
+
+    .header .social-links a {
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: color-mix(in srgb, var(--default-color), transparent 90%);
+      color: var(--default-color);
+      margin: 0 2px;
+      border-radius: 50%;
+      text-align: center;
+      width: 40px;
+      height: 40px;
+      transition: 0.3s;
+    }
+
+    .header .social-links a:hover {
+      color: var(--contrast-color);
+      background: var(--accent-color);
+    }
+
+    @media (min-width: 1200px) {
+      .header ~ main,
+      .header ~ #footer {
+        margin-left: 300px;
+      }
+    }
+
+    @media (max-width: 1199px) {
+      .header {
+        left: -100%;
+      }
+    }
+
+    .header.header-show {
+      left: 0;
+    }
+
+    .header .header-toggle {
+      color: var(--contrast-color);
+      background-color: var(--accent-color);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 9999;
+      transition: background-color 0.3s;
+    }
+
+    /* Nav Menu */
+    .navmenu ul {
+      list-style: none;
+      padding: 0 0 20px 0;
+      margin: 0;
+    }
+
+    .navmenu a {
+      color: var(--nav-color);
+      padding: 15px 10px;
+      font-family: var(--nav-font);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    .navmenu a .navicon {
+      font-size: 20px;
+      margin-right: 10px;
+    }
+
+    .navmenu a:hover, .navmenu .active {
+      color: var(--nav-hover-color);
+    }
+
+    .navmenu a:hover .navicon, .navmenu .active .navicon {
+      color: var(--accent-color);
+    }
+
+    /* Sections */
+    section, .section {
+      color: var(--default-color);
+      background-color: var(--background-color);
+      padding: 60px 0;
+      overflow: clip;
+    }
+
+    .section-title {
+      padding-bottom: 40px;
+      position: relative;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      position: relative;
+    }
+
+    .section-title h2:after {
+      content: "";
+      position: absolute;
+      display: block;
+      width: 50px;
+      height: 3px;
+      background: var(--accent-color);
+      left: 0;
+      bottom: 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      padding: 80px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(rgba(4, 11, 20, 0.8), rgba(4, 11, 20, 0.8)), url('https://picsum.photos/1920/1080?tech') center/cover no-repeat;
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-size: 64px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin: 15px 0 0 0;
+      font-size: 26px;
+    }
+
+    .hero p span {
+      letter-spacing: 1px;
+      border-bottom: 2px solid var(--accent-color);
+    }
+
+    /* Skills Section */
+    .skills .progress {
+      height: 60px;
+      display: block;
+      background: none;
+    }
+
+    .skills .progress .skill {
+      color: var(--heading-color);
+      text-transform: uppercase;
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .skills .progress .skill .val {
+      float: right;
+    }
+
+    .skills .progress-bar-wrap {
+      background: color-mix(in srgb, var(--default-color), transparent 90%);
+      height: 10px;
+    }
+
+    .skills .progress-bar {
+      width: 1px;
+      height: 10px;
+      transition: 0.9s;
+      background-color: var(--accent-color);
+    }
+
+    /* Portfolio Cards */
+    .portfolio .portfolio-card {
+      border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+      border-radius: 8px;
+      padding: 20px;
+      background: var(--surface-color);
+      transition: 0.3s;
+    }
+
+    .portfolio .portfolio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Services Section */
+    .services .service-item {
+      padding: 20px;
+      background: var(--surface-color);
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .services .service-item .icon {
+      background: var(--accent-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      margin-right: 20px;
+      color: #fff;
+      font-size: 24px;
+    }
+
+    /* Scroll Top & Preloader */
+    .scroll-top {
+      position: fixed;
+      visibility: hidden;
+      opacity: 0;
+      right: 15px;
+      bottom: -15px;
+      z-index: 99999;
+      background-color: var(--accent-color);
+      width: 44px;
+      height: 44px;
+      border-radius: 50px;
+      transition: all 0.4s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .scroll-top.active {
+      visibility: visible;
+      opacity: 1;
+      bottom: 15px;
+    }
+
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background: var(--background-color);
+      transition: all 0.6s ease-out;
+    }
+
+    #preloader:before {
+      content: "";
+      position: fixed;
+      top: calc(50% - 30px);
+      left: calc(50% - 30px);
+      border: 6px solid #fff;
+      border-color: var(--accent-color) transparent var(--accent-color) transparent;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: animate-preloader 1.5s linear infinite;
+    }
+
+    @keyframes animate-preloader {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Header -->
+  <header id="header" class="header dark-background d-flex flex-column">
+    <i class="header-toggle d-xl-none bi bi-list"></i>
+
+    <div class="profile-img">
+      <img src="profile.jpg" alt="Mujahid Ali" class="img-fluid rounded-circle">
+    </div>
+
+    <a href="#hero" class="logo d-flex align-items-center justify-content-center">
+      <h1 class="sitename">Mujahid Ali</h1>
+    </a>
+
+    <div class="social-links text-center">
+      <a href="https://github.com" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://fiverr.com/ma_workspace" target="_blank" title="Fiverr"><i class="bi bi-briefcase"></i></a>
+      <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+    </div>
+
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Home</a></li>
+        <li><a href="#about"><i class="bi bi-person navicon"></i> About</a></li>
+        <li><a href="#skills"><i class="bi bi-award navicon"></i> Skills</a></li>
+        <li><a href="#portfolio"><i class="bi bi-images navicon"></i> Portfolio & Projects</a></li>
+        <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i> Services</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+      <div class="container text-center text-xl-start" data-aos="fade-up" data-aos-delay="100">
+        <h2>Mujahid Ali</h2>
+        <p>I am <span class="typed" data-typed-items="DevOps-Practitioner, Cloud_&_Automation-Enthusiast, Docker-Containerizatin-Specialist, CICD-Expert"></span></p>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>About Me</h2>
+        <p>Computer Science student at Bahauddin Zakariya University specializing in Cloud Infrastructure Management, CI/CD automation, and modern DevOps practices.</p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4 justify-content-center">
+          <div class="col-lg-4">
+            <img src="https://example-s3-707036.s3.us-east-1.amazonaws.com/profile.jpg" class="img-fluid rounded" alt="Mujahid Ali">
+          </div>
+          <div class="col-lg-8 content">
+            <h2>DevOps-Practitioner &amp; Cloud-Enthusiast</h2>
+            <p class="fst-italic py-3">Building scalable containerized environments, automating deployment pipelines, and managing cloud infrastructure.</p>
+            <div class="row">
+              <div class="col-lg-6">
+                <ul class="list-unstyled">
+                  <li><i class="bi bi-chevron-right text-primary"></i> <strong>University:</strong> <span>Bahauddin Zakariya University</span></li>
+                  <li><i class="bi bi-chevron-right text-primary"></i> <strong>Degree:</strong> <span>BS Computer Science</span></li>
+                </ul>
+              </div>
+              <div class="col-lg-6">
+                <ul class="list-unstyled">
+                  <li><i class="bi bi-chevron-right text-primary"></i> <strong>Fiverr:</strong> <span>ma_workspace</span></li>
+                  <li><i class="bi bi-chevron-right text-primary"></i> <strong>Training:</strong> <span>Coursera (HEC-DLSEI) (AWS / IBM Cloud)</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills section light-background">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Technical Skills</h2>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row skills-content skills-animation">
+          <div class="col-lg-6">
+            <div class="progress">
+              <span class="skill"><span>Docker & Docker Compose</span> <i class="val">90%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <div class="progress">
+              <span class="skill"><span>GitHub Actions & CI/CD</span> <i class="val">85%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <div class="progress">
+              <span class="skill"><span>Linux System Administration</span> <i class="val">85%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="progress">
+              <span class="skill"><span>Ansible & Automation</span> <i class="val">80%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <div class="progress">
+              <span class="skill"><span>Jenkins & Pipelines</span> <i class="val">75%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <div class="progress">
+              <span class="skill"><span>Terraform & AWS</span> <i class="val">75%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio / Projects Section -->
+    <section id="portfolio" class="portfolio section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Featured Projects</h2>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4">
+          <div class="col-lg-6">
+            <div class="portfolio-card">
+              <h4>MERN Stack Inventory Management System</h4>
+              <p class="text-muted">Dockerized Full-Stack Application</p>
+              <p>Containerized a MERN stack web application with isolated frontend and backend Dockerfiles, orchestrated via Docker Compose for seamless environment reproducibility.</p>
+              <span class="badge bg-primary">Docker</span>
+              <span class="badge bg-primary">Docker Compose</span>
+              <span class="badge bg-secondary">MERN Stack</span>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="portfolio-card">
+              <h4>CI/CD Deployment Automation Pipeline</h4>
+              <p class="text-muted">Automated Workflow Integration</p>
+              <p>Designed and configured automated build and deployment pipelines using GitHub Actions, ensuring code quality checks and continuous delivery.</p>
+              <span class="badge bg-primary">GitHub Actions</span>
+              <span class="badge bg-primary">CI/CD</span>
+              <span class="badge bg-secondary">Linux</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services section light-background">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Services Offered</h2>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6 service-item d-flex">
+            <div class="icon flex-shrink-0"><i class="bi bi-box-seam"></i></div>
+            <div>
+              <h4 class="title">Docker Containerization</h4>
+              <p class="description">Writing optimized Dockerfiles, multi-stage builds, and Docker Compose scripts for microservices.</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 service-item d-flex">
+            <div class="icon flex-shrink-0"><i class="bi bi-diagram-3"></i></div>
+            <div>
+              <h4 class="title">CI/CD Pipelines</h4>
+              <p class="description">Setting up GitHub Actions and Jenkins pipelines for seamless building, testing, and automated deployment.</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 service-item d-flex">
+            <div class="icon flex-shrink-0"><i class="bi bi-cloud-arrow-up"></i></div>
+            <div>
+              <h4 class="title">Infrastructure Automation</h4>
+              <p class="description">Configuration management using Ansible and infrastructure setup using Terraform.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer position-relative light-background text-center py-4">
+    <div class="container">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Mujahid Ali</strong> <span>All Rights Reserved</span></p>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top"><i class="bi bi-arrow-up-short fs-3"></i></a>
+
+  <!-- CDN JS Files -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+  <!-- Embedded Main Script -->
+  <script>
+    (function() {
+      "use strict";
+
+      /* Header toggle */
+      const headerToggleBtn = document.querySelector('.header-toggle');
+      if (headerToggleBtn) {
+        headerToggleBtn.addEventListener('click', function() {
+          document.querySelector('#header').classList.toggle('header-show');
+          this.classList.toggle('bi-list');
+          this.classList.toggle('bi-x');
+        });
+      }
+
+      /* Preloader */
+      const preloader = document.querySelector('#preloader');
+      if (preloader) {
+        window.addEventListener('load', () => {
+          preloader.remove();
+        });
+      }
+
+      /* Scroll top button */
+      let scrollTop = document.querySelector('.scroll-top');
+      function toggleScrollTop() {
+        if (scrollTop) {
+          window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
+        }
+      }
+      if (scrollTop) {
+        scrollTop.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+      window.addEventListener('load', toggleScrollTop);
+      document.addEventListener('scroll', toggleScrollTop);
+
+      /* AOS Init */
+      function aosInit() {
+        if (typeof AOS !== 'undefined') {
+          AOS.init({ duration: 600, easing: 'ease-in-out', once: true, mirror: false });
+        }
+      }
+      window.addEventListener('load', aosInit);
+
+      /* Typed.js Init */
+      const selectTyped = document.querySelector('.typed');
+      if (selectTyped && typeof Typed !== 'undefined') {
+        let typed_strings = selectTyped.getAttribute('data-typed-items').split(',');
+        new Typed('.typed', {
+          strings: typed_strings,
+          loop: true,
+          typeSpeed: 100,
+          backSpeed: 50,
+          backDelay: 2000
+        });
+      }
+
+      /* Skills progress animation on scroll */
+      window.addEventListener('load', () => {
+        let skillsBar = document.querySelectorAll('.skills .progress-bar');
+        skillsBar.forEach((el) => {
+          el.style.width = el.getAttribute('aria-valuenow') + '%';
+        });
+      });
+
+    })();
+  </script>
+</body>
+
+</html>
